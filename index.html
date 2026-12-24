@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#290304;color:#fff9ef;font:16px Arial,sans-serif;text-align:center}
 body:before,body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
-body:before{background:radial-gradient(ellipse 55% 35% at 90% 69%,#69302a,transparent),radial-gradient(ellipse 66% 29% at 5% 25%,#591213,transparent),radial-gradient(ellipse 50% 32% at 90% 0%,#551716,transparent),radial-gradient(ellipse 38% 29% at 6% 105%,#713932,transparent),linear-gradient(144deg,#220001,#360203 29%,#210001 55%,#450506 83%,#240002)}
+body:before{background:linear-gradient(#0002,#0002),radial-gradient(ellipse 55% 35% at 90% 69%,#69302a,transparent),radial-gradient(ellipse 66% 29% at 5% 25%,#591213,transparent),radial-gradient(ellipse 50% 32% at 90% 0%,#551716,transparent),radial-gradient(ellipse 38% 29% at 6% 105%,#713932,transparent),linear-gradient(144deg,#220001,#360203 29%,#210001 55%,#450506 83%,#240002)}
 body:after{opacity:.16;background:url("data:image/svg+xml,%3Csvg width='156' height='156' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h156v156H0z'/%3E%3C/svg%3E")}
 main{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;padding:max(32px,env(safe-area-inset-top)) 6vw max(18px,env(safe-area-inset-bottom));gap:26px}
 header{align-self:start}header svg{width:clamp(96px,24vw,132px);height:auto}header path{fill:currentColor}
