@@ -1,0 +1,29 @@
+name: Publicar AUDE Performance
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aude-performance-production
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Obter a versão mais recente da main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Enviar e verificar as duas páginas
+        env:
+          HOSTINGER_FTPS: ${{ secrets.HOSTINGER_FTPS }}
+        run: python3 .github/deploy-performance.py
