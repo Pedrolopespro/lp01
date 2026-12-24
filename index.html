@@ -69,6 +69,41 @@ section:last-of-type nav{margin-top:clamp(36px,8svh,84px)}
   to{visibility:visible;opacity:1;filter:blur(0);transform:translateY(0)}
 }
 </style>
+<style>
+.booking[open]{display:grid;align-items:center}
+.booking{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;overflow:auto;border:0;padding:max(34px,env(safe-area-inset-top)) 6vw max(26px,env(safe-area-inset-bottom));color:#fff9ef;background:radial-gradient(ellipse at 95% 70%,#551c27,transparent 65%),linear-gradient(145deg,#220003,#400916 55%,#2b0208);font:400 16px Inter,Arial,sans-serif;text-align:left}
+.booking:after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:1;background-image:url("data:image/svg+xml,%3Csvg width='128' height='128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' d='M0 0h128v128H0z'/%3E%3C/svg%3E")}
+.booking::backdrop{background:#210005}
+.booking-shell{position:relative;width:min(100%,560px);margin:auto;padding-top:18px}
+.booking-brand{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #fff4df40;padding-bottom:18px;margin-bottom:clamp(22px,5vh,45px);gap:12px}
+.booking-logo{text-align:center}
+.booking-logo svg{width:90px}
+.booking-logo span{font-size:8px}
+.booking button,.booking a{font:inherit;color:inherit;cursor:pointer}
+.booking .booking-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #fff4df80;border-radius:50%;background:transparent}
+.booking .booking-close:hover{background:#fff4df;color:#420a18}
+.booking .booking-close svg{display:block;width:18px;height:18px;margin:0}
+.booking .booking-close path{fill:none}
+.booking .quiet{background:transparent;border:1px solid #fff4df80;border-radius:40px;padding:9px 14px;min-height:44px}
+.booking h2{margin:0;font:400 clamp(40px,10vw,70px)/.94 'Times New Roman',serif;letter-spacing:-.046em;text-wrap:balance}
+.booking p{font:inherit;margin:16px 0 26px;line-height:1.5;color:#f7dfd7;max-width:39ch}
+.booking form{display:grid;gap:14px;margin:0}
+.booking label{display:grid;gap:7px;font-size:14px}
+.booking input{width:100%;font:400 16px Inter,Arial,sans-serif;padding:12px 14px;min-height:48px;background:#16000550;color:#fff9ef;border:1px solid #fff4df70;border-radius:8px}
+.booking input::placeholder{color:#e5bfb5b0}
+.booking .primary{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;background:#fff4df;color:#420a18;border:0;border-radius:40px;padding:12px 20px;font-weight:600;margin-top:8px;text-align:left}
+.booking .primary:disabled{opacity:.57;cursor:default}
+.booking .primary:not(:disabled):hover{background:#ffdfae}
+.booking .note{display:block;margin:12px 0 0;font-size:12px;color:#f7dfd7;max-width:none}
+.booking-stage[hidden],.booking .quiet[hidden]{display:none}
+body:has(.booking[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .booking-stage:not([hidden]){animation:booking-in .55s ease-out both}
+  @keyframes booking-in{from{opacity:0;transform:translateY(7px);filter:blur(4px)}}
+}
+.booking-frame{display:block;width:100%;height:clamp(530px,72dvh,780px);border:0;border-radius:12px;background:#fff}
+.booking .agenda-link{display:inline-flex;align-items:center;min-height:44px;margin-left:8px;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <main>
@@ -126,7 +161,7 @@ function show(i){
   scrollTo(0,0);
 }
 document.querySelectorAll('.back').forEach(btn=>btn.onclick=()=>history.back());
-document.querySelectorAll('button:not(.back)').forEach((btn,i)=>btn.onclick=()=>{
+document.querySelectorAll('main > section button:not(.back)').forEach((btn,i)=>btn.onclick=()=>{
   history.pushState({step:i+1},'');
   show(i+1);
 });
@@ -148,6 +183,114 @@ for(const [label,url] of [['Privacidade',config.privacidade],['Segurança',confi
     footer.append(link);
   }
 }
+</script>
+<dialog class="booking" aria-labelledby="booking-title">
+<div class="booking-shell">
+<header class="booking-brand">
+  <div class="booking-logo" role="img" aria-label="AUDE Performance"></div>
+  <button class="booking-close" type="button" aria-label="Fechar agendamento" title="Fechar agendamento">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+</header>
+<div class="booking-stage" data-booking-stage="details">
+  <h2 id="booking-title" tabindex="-1">Vamos aos negócios.</h2>
+  <p>Sente-se. Temos muito o que conversar.</p>
+  <form class="booking-details">
+    <label>Seu nome ou nome da empresa
+      <input name="name" type="text" required maxlength="100" placeholder="Como podemos chamar você?" autocomplete="given-name">
+    </label>
+    <label>E-mail
+      <input name="email" type="email" required maxlength="254" placeholder="voce@empresa.com.br" autocomplete="email">
+    </label>
+    <label>WhatsApp
+      <input name="phone" type="tel" required minlength="8" pattern="[+0-9\s\(\).\-]{8,22}" maxlength="22" placeholder="(11) 99999-9999" autocomplete="tel">
+    </label>
+    <button class="primary" type="submit">Ver horários <span aria-hidden="true">→</span></button>
+  </form>
+  <small class="note">A confirmação é feita no Google Agenda. Você poderá conferir seu contato antes de reservar.</small>
+</div>
+
+<div class="booking-stage" data-booking-stage="time" hidden>
+  <h2 id="booking-time-title" tabindex="-1">Quando nos vemos?</h2>
+  <p>Escolha um horário disponível e confirme pelo Google Agenda.</p>
+  <div class="booking-calendar"></div>
+  <button class="quiet booking-back" type="button" style="margin-top:12px">← Voltar aos dados</button>
+  <a class="agenda-link" href="https://calendar.app.google/5DeuBUznDiVhNCdU8">Abrir no Google Agenda ↗</a>
+</div>
+</div>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.querySelector('.booking');
+  const form = dialog.querySelector('.booking-details');
+  const calendar = dialog.querySelector('.booking-calendar');
+  const stages = [...dialog.querySelectorAll('[data-booking-stage]')];
+  const logo = dialog.querySelector('.booking-logo');
+  for (const item of document.querySelector('main > header').children) logo.append(item.cloneNode(true));
+  let returnToStart = false;
+
+  function render(stage) {
+    if (!dialog.open) dialog.showModal();
+    stages.forEach(panel => panel.hidden = panel.dataset.bookingStage !== stage);
+    const title = stages.find(panel => !panel.hidden).querySelector('h2');
+    dialog.setAttribute('aria-labelledby', title.id);
+    title.focus();
+    dialog.scrollTop = 0;
+    if (stage === 'time' && !calendar.firstChild) {
+      const iframe = document.createElement('iframe');
+      iframe.className = 'booking-frame';
+      iframe.title = 'Horários disponíveis no Google Agenda';
+      iframe.src = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1n5zlNPnwEhITyf29kJacnggpKnPQ8zvpy9GvhO2SaEj3PAwo200XSPASxkvG8ovLIYu2MHbkh?gv=true';
+      calendar.append(iframe);
+    }
+  }
+
+  function go(stage) {
+    history.pushState({...history.state, booking: stage}, '');
+    render(stage);
+  }
+
+  function closeBooking() {
+    returnToStart = true;
+    history.go(history.state?.booking === 'time' ? -2 : -1);
+  }
+
+  document.querySelector('section a').addEventListener('click', event => {
+    event.preventDefault();
+    go('details');
+  });
+  dialog.querySelector('.booking-close').onclick = closeBooking;
+  dialog.querySelector('.booking-back').onclick = () => history.back();
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeBooking();
+  });
+  addEventListener('popstate', event => {
+    if (event.state?.booking) return render(event.state.booking);
+    if (dialog.open) dialog.close();
+    if (returnToStart) {
+      returnToStart = false;
+      calendar.replaceChildren();
+      form.reset();
+      history.replaceState({step: 0}, '');
+      show(0);
+      document.querySelector('main > section h1').focus();
+    }
+  });
+  const name = form.elements.name;
+  name.addEventListener('input', () => name.setCustomValidity(''));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!name.value.trim()) {
+      name.setCustomValidity('Informe seu nome ou o nome da empresa.');
+      name.reportValidity();
+      return;
+    }
+    go('time');
+  });
+  if (history.state?.booking) render(history.state.booking);
+})();
 </script>
 </body>
 </html>
