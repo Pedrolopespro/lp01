@@ -19,11 +19,28 @@ h1{font-size:clamp(34px,min(11vw,8.4vh),82px);line-height:1.02;letter-spacing:-.
 p{margin-top:20px;max-width:33ch;font-size:clamp(19px,4.8vw,30px);line-height:1.24}
 section:last-of-type h1{font-size:clamp(27px,min(8.1vw,6.5vh),58px);max-width:24ch}
 section:last-of-type p{font-size:clamp(17px,4.5vw,24px)}
-section a,button{display:inline-flex;align-items:center;justify-content:center;gap:21px;border-radius:40px;border:1px solid #fff9ef99;background:transparent;color:inherit;min-height:50px;margin-top:clamp(32px,7vh,72px);padding:12px 26px;font:15px Arial,sans-serif;cursor:pointer;text-decoration:none}
-section a:hover,button:hover{color:#360203;background:#fff9ef}
-b{font:22px Arial}
-small{display:block;margin-top:14px}
-footer{align-self:end;font-size:12px;color:#f4d9ce;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}footer a{color:inherit;padding:14px 0}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(24px,5svh,48px) auto 0}
+nav :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;border-radius:40px;border:1px solid #fff4df;background:#fff4df;color:#450719;padding:10px clamp(14px,4vw,28px);font:500 16px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
+nav button:not(.back){min-width:168px}
+nav .back{background:transparent;color:inherit;border-color:#fff4df88;width:52px;padding:0}
+nav svg{width:21px;height:21px;flex:none}
+nav a:hover,nav button:hover{background:#ffdfae;color:#40071a}
+nav :active{transform:scale(.97)}
+:focus-visible{outline:2px solid #fff4df;outline-offset:4px}
+small{display:block;margin:13px auto 0;line-height:1.45;max-width:34ch;color:#ffefde}
+.progress{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.progress i{width:7px;height:7px;border-radius:10px;background:#ffefdf60}
+.progress .active{background:#fff4df;width:19px}
+@media(max-height:740px),(max-width:360px){
+main{gap:16px;padding:18px 4vw 8px}
+header svg{width:82px}
+section:last-of-type h1{font-size:clamp(23px,6.7vw,32px)}
+section p{margin-top:12px}
+nav{margin-top:18px}
+nav :is(button,a){font-size:14px;gap:8px}
+.progress{margin-top:12px}
+}
+footer{align-self:end;font-size:12px;color:#f4d9ce;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 16px}footer a{color:inherit;padding:14px 0}
 @media(prefers-reduced-motion:no-preference){
 h1 span{display:inline-block;animation:focusIn .55s ease-out backwards;animation-delay:var(--delay)}
 @keyframes focusIn{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
@@ -33,8 +50,8 @@ h1{animation:breathe 4.8s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.91;transform:scale(1.012)}}
 }
 p,section:last-of-type p{font:400 clamp(16px,4.3vw,21px)/1.45 Inter,Arial,sans-serif;max-width:39ch}
-.back{display:flex;margin:10px auto 0;padding:10px 18px;min-height:44px;border:0;font-size:14px;background:transparent;text-decoration:underline;text-underline-offset:4px}
-.back:hover{background:transparent;color:white}
+
+
 </style>
 </head>
 <body>
@@ -55,20 +72,17 @@ M351 0H436V22H434Q430 2 408 2H383V38H397Q413 38 414 24H416V55H414Q413 40 397 40H
 <section>
 <h1 tabindex="-1">Seu concorrente é tão bom assim?</h1>
 <p>Ou é você que anuncia mal?…</p>
-<button>Próximo <b aria-hidden="true">→</b></button>
+<nav aria-label="Navegação da campanha"><button>Continuar<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></nav><div class="progress" role="img" aria-label="Etapa 1 de 3"><i class="active"></i><i></i><i></i></div>
 </section>
 <section hidden>
 <h1 tabindex="-1">Francamente,</h1>
 <p>impulsionar não é estratégia.</p>
-<button>Próximo <b aria-hidden="true">→</b></button>
-<button class="back">← Voltar</button>
+<nav aria-label="Navegação da campanha"><button class="back" aria-label="Voltar" title="Voltar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button>Conhecer a AUDE<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></nav><div class="progress" role="img" aria-label="Etapa 2 de 3"><i></i><i class="active"></i><i></i></div>
 </section>
 <section hidden>
 <h1 tabindex="-1">Criamos campanhas pra atrair quem tem interesse, intenção e dinheiro pra comprar de você.</h1>
 <p>Estratégia, direção criativa e tráfego pago para empresas que têm ambição de sobra.</p>
-<a href="#agenda">Vamos aos negócios <b aria-hidden="true">↗</b></a>
-<small id="agenda" role="status"></small>
-<button class="back">← Voltar</button>
+<nav aria-label="Navegação da campanha"><button class="back" aria-label="Voltar" title="Voltar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><a href="#agenda" aria-describedby="agenda">Vamos aos negócios<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav><small id="agenda">Escolha um horário para conversar com a AUDE por 30 minutos.</small><div class="progress" role="img" aria-label="Etapa 3 de 3"><i></i><i></i><i class="active"></i></div>
 </section>
 <footer>AUDE Agência</footer>
 </main>
