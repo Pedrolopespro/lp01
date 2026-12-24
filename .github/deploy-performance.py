@@ -25,6 +25,27 @@ def load_credentials():
         raise SystemExit("HOSTINGER_FTPS precisa de address, username e password.") from None
 
 
+def fetch_public(path, timeout=12):
+    query = f"?deploy-verificacao={uuid.uuid4().hex}"
+    request = urllib.request.Request(
+        PUBLIC_BASE + path + query, headers={"Cache-Control": "no-cache"}
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read()
+
+
+def normalize(content):
+    return content.replace(b"\r\n", b"\n").rstrip()
+
+
+def check_destination(ftp):
+    for name, path in PAGES.items():
+        remote = io.BytesIO()
+        ftp.retrbinary(f"RETR {name}", remote.write)
+        if normalize(remote.getvalue()) != normalize(fetch_public(path)):
+            raise SystemExit(f"O arquivo {name} na conta FTPS difere da página pública.")
+
+
 def upload(pages):
     address, username, password = load_credentials()
     with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20) as ftp:
@@ -34,8 +55,7 @@ def upload(pages):
         ftp.login(username, password)
         ftp.prot_p()
         ftp.cwd("/")
-        if set(ftp.nlst()) != set(pages):
-            raise SystemExit("A raiz da conta FTPS precisa conter somente os HTMLs da campanha.")
+        check_destination(ftp)
 
         # Stage both files before replacing either live page.
         temporary = {}
@@ -57,16 +77,8 @@ def upload(pages):
 
 def verify(pages):
     for attempt in range(6):
-        query = f"?deploy-verificacao={uuid.uuid4().hex}"
         try:
-            for name, path in PAGES.items():
-                request = urllib.request.Request(
-                    PUBLIC_BASE + path + query, headers={"Cache-Control": "no-cache"}
-                )
-                with urllib.request.urlopen(request, timeout=12) as response:
-                    if response.read() != pages[name]:
-                        break
-            else:
+            if all(fetch_public(path) == pages[name] for name, path in PAGES.items()):
                 print("Os dois HTMLs no domínio oficial correspondem ao GitHub.", flush=True)
                 return
         except OSError:
