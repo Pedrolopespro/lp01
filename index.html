@@ -62,11 +62,11 @@ section:last-of-type nav{margin-top:clamp(36px,8svh,84px)}
 /* The final description waits from the moment the screen becomes visible. */
 .delayed-description{animation:show-description 0s step-end 3s backwards}
 @media(prefers-reduced-motion:no-preference){
-  .delayed-description{animation:show-description .4s ease-out 3s backwards}
+  .delayed-description{animation:show-description .8s cubic-bezier(.22,.61,.36,1) 3s backwards}
 }
 @keyframes show-description{
-  from{visibility:hidden;opacity:0}
-  to{visibility:visible;opacity:1}
+  from{visibility:hidden;opacity:0;filter:blur(5px);transform:translateY(5px)}
+  to{visibility:visible;opacity:1;filter:blur(0);transform:translateY(0)}
 }
 </style>
 </head>
@@ -96,8 +96,8 @@ M351 0H436V22H434Q430 2 408 2H383V38H397Q413 38 414 24H416V55H414Q413 40 397 40H
 <nav aria-label="Navegação da campanha"><button class="back" aria-label="Voltar" title="Voltar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button>Conhecer a AUDE<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></nav><div class="progress" role="img" aria-label="Etapa 2 de 3"><i></i><i class="active"></i><i></i></div>
 </section>
 <section hidden>
-<h1 tabindex="-1">Criamos campanhas para atrair clientes interessados.</h1>
-<p class="delayed-description">Estratégia, direção criativa e tráfego pago para quem tem ambição de sobra para crescer.</p>
+<h1 tabindex="-1">Criamos campanhas pra atrair quem tem interesse, intenção e dinheiro pra comprar de você.</h1>
+<p class="delayed-description">Estratégia, direção criativa e tráfego pago para empresas que têm ambição de sobra.</p>
 <nav aria-label="Navegação da campanha"><button class="back" aria-label="Voltar" title="Voltar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><a href="#agenda" aria-describedby="agenda">Vamos aos negócios<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav><small id="agenda">Escolha um horário para conversar com a AUDE por 30 minutos.</small><div class="progress" role="img" aria-label="Etapa 3 de 3"><i></i><i></i><i class="active"></i></div>
 </section>
 <footer>AUDE Agência</footer>
