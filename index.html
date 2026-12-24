@@ -19,7 +19,7 @@ h1{font-size:clamp(34px,min(11vw,8.4vh),82px);line-height:1.02;letter-spacing:-.
 p{margin-top:20px;max-width:33ch;font-size:clamp(19px,4.8vw,30px);line-height:1.24}
 section:last-of-type h1{font-size:clamp(27px,min(8.1vw,6.5vh),58px);max-width:24ch}
 section:last-of-type p{font-size:clamp(17px,4.5vw,24px)}
-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(24px,5svh,48px) auto 0}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:clamp(40px,7.5svh,80px) auto 0}
 nav :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;border-radius:40px;border:1px solid #fff4df;background:#fff4df;color:#450719;padding:10px clamp(14px,4vw,28px);font:500 16px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation}
 nav button:not(.back){min-width:168px}
 nav .back{background:transparent;color:inherit;border-color:#fff4df88;width:52px;padding:0}
@@ -36,7 +36,7 @@ main{gap:16px;padding:18px 4vw 8px}
 header svg{width:82px}
 section:last-of-type h1{font-size:clamp(23px,6.7vw,32px)}
 section p{margin-top:12px}
-nav{margin-top:18px}
+nav{margin-top:clamp(32px,6svh,44px)}
 nav :is(button,a){font-size:14px;gap:8px}
 .progress{margin-top:12px}
 }
@@ -52,6 +52,13 @@ h1{animation:breathe 4.8s ease-in-out infinite}
 p,section:last-of-type p{font:400 clamp(16px,4.3vw,21px)/1.45 Inter,Arial,sans-serif;max-width:39ch}
 
 
+section:nth-of-type(2) nav{margin-top:clamp(64px,12svh,132px)}
+section:last-of-type p{margin-top:clamp(26px,4.5svh,50px)}
+section:last-of-type nav{margin-top:clamp(36px,8svh,84px)}
+@media(max-height:740px){
+  section:last-of-type p{margin-top:clamp(20px,3.8svh,28px)}
+  section:last-of-type nav{margin-top:clamp(28px,5.6svh,42px)}
+}
 </style>
 </head>
 <body>
