@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AUDE — Gestão de tráfego pago</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;display=swap" referrerpolicy="no-referrer">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#290304;color:#fff9ef;font:16px Arial,sans-serif;text-align:center}
@@ -24,12 +25,16 @@ b{font:22px Arial}
 small{display:block;margin-top:14px}
 footer{align-self:end;font-size:12px;color:#f4d9ce;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}footer a{color:inherit;padding:14px 0}
 @media(prefers-reduced-motion:no-preference){
-section{animation:appear .45s ease-out}
-p{animation:appear .7s .35s both}
+h1 span{display:inline-block;animation:focusIn .55s ease-out backwards;animation-delay:var(--delay)}
+@keyframes focusIn{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+p{animation:appear .65s var(--after,.35s) both}
 h1{animation:breathe 4.8s ease-in-out infinite}
 @keyframes appear{from{opacity:0;transform:translateY(4px)}}
 @keyframes breathe{50%{opacity:.91;transform:scale(1.012)}}
 }
+p,section:last-of-type p{font:400 clamp(16px,4.3vw,21px)/1.45 Inter,Arial,sans-serif;max-width:39ch}
+.back{display:flex;margin:10px auto 0;padding:10px 18px;min-height:44px;border:0;font-size:14px;background:transparent;text-decoration:underline;text-underline-offset:4px}
+.back:hover{background:transparent;color:white}
 </style>
 </head>
 <body>
@@ -47,24 +52,42 @@ M351 0H436V22H434Q430 2 408 2H383V38H397Q413 38 414 24H416V55H414Q413 40 397 40H
 <h1 tabindex="-1">Francamente,</h1>
 <p>impulsionar não é estratégia.</p>
 <button>Próximo <b aria-hidden="true">→</b></button>
+<button class="back">← Voltar</button>
 </section>
 <section hidden>
 <h1 tabindex="-1">Criamos campanhas pra atrair quem tem interesse, intenção e dinheiro pra comprar de você.</h1>
 <p>Estratégia, direção criativa e tráfego pago para empresas que têm ambição de sobra.</p>
 <a href="#agenda">Vamos aos negócios <b aria-hidden="true">↗</b></a>
 <small id="agenda" role="status"></small>
+<button class="back">← Voltar</button>
 </section>
 <footer>AUDE Agência</footer>
 </main>
 <script>
 const config = { agenda:'https://calendar.app.google/5DeuBUznDiVhNCdU8', cnpj:'00.000.000/0000-00', privacidade:'privacidade.html#privacidade', seguranca:'privacidade.html#seguranca' };
 const screens = [...document.querySelectorAll('section')];
+for(const screen of screens){
+  const title=screen.querySelector('h1');
+  const words=title.textContent.trim().split(/\s+/);
+  title.setAttribute('aria-label', title.textContent);
+  title.replaceChildren();
+  words.forEach((word,i)=>{
+    const span=document.createElement('span');
+    span.textContent=word;
+    span.setAttribute('aria-hidden','true');
+    span.style.setProperty('--delay',i*50+'ms');
+    if(i) title.append(' ');
+    title.append(span);
+  });
+  screen.style.setProperty('--after',words.length*50+260+'ms');
+}
 function show(i){
   screens.forEach((s,n)=>s.hidden = n!==i);
   screens[i].querySelector('h1').focus({preventScroll:true});
   scrollTo(0,0);
 }
-document.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+document.querySelectorAll('.back').forEach(btn=>btn.onclick=()=>history.back());
+document.querySelectorAll('button:not(.back)').forEach((btn,i)=>btn.onclick=()=>{
   history.pushState({step:i+1},'');
   show(i+1);
 });
